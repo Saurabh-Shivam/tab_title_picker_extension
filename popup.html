@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 380px;
+      min-height: 200px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      color: #333;
+      overflow: hidden;
+    }
+
+    .container {
+      padding: 24px;
+      position: relative;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 6px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .header p {
+      font-size: 13px;
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    #getTitle {
+      width: 100%;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    #getTitle:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition: left 0.4s;
+    }
+
+    #getTitle:hover:before {
+      left: 100%;
+    }
+
+    #getTitle:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+    }
+
+    #getTitle:active {
+      transform: translateY(0);
+    }
+
+    #getTitle i {
+      margin-right: 8px;
+    }
+
+    #titleDisplay {
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 18px;
+      min-height: 60px;
+      word-wrap: break-word;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      border: 1px solid #e2e8f0;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    #titleDisplay:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .title-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .title-icon {
+      color: #3b82f6;
+      font-size: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .title-text {
+      flex: 1;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #374151;
+      font-weight: 400;
+    }
+
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #6b7280;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #e5e7eb;
+      border-top: 2px solid #3b82f6;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .error {
+      color: #dc2626;
+    }
+
+    .error .title-icon {
+      color: #dc2626;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1><i class="fas fa-window-maximize"></i> Tab Title Extractor</h1>
+      <p>Professional tab title management</p>
+    </div>
+    
+    <button id="getTitle">
+      <i class="fas fa-search"></i>
+      Extract Title
+    </button>
+    
+    <div id="titleDisplay" class="hidden"></div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
